@@ -4,7 +4,8 @@
 
 ## GitHubからサーバにCloneする
 
-1. サーバ上で秘密鍵と公開鍵を作成します。
+### RSA鍵を作成
+サーバ上で秘密鍵と公開鍵を作成します。
 
 ```bash
 $ ssh-keygen -t rsa
@@ -31,8 +32,41 @@ The key's randomart image is:
 +----[SHA256]-----+
 ```
 
+ホームディレクトリに`.ssh/`ディレクトリが作成され、その中に公開鍵と秘密鍵が作成されているので、公開鍵である`id_rsa.pub`の中身を表示し、クリップボードにコピーします。
+
+```bash
+$ ls .ssh
+id_rsa  id_rsa.pub
+
+$ cat .ssh/id_rsa.pub 
+ssh-rsa AAAAB3Nza(中略)dNOWLUz/ G099A9999@ip-172-26-10-211
+```
+
+### GitHubに公開鍵を登録
+
+先ほどの公開鍵をGitHubに登録します。
+マイページから「Settings」を選択。  
+![GitHub SSH Key1](image/git/config_1.png)
+
+「SSH and GPG Keys」をクリック。  
+![GitHub SSH Key2](image/git/config_2.png)
+
+緑色の「New SSH key」をクリック。  
+![GitHub SSH Key3](image/git/config_3.png)
+
+適当なタイトルを入力し、`Key`に先ほどの公開鍵をペースト、「Add SSH key」ボタンをクリックすれば作業は完了です。    
+![GitHub SSH Key4](image/git/config_4.png)
 
 
-GitHub上で適当なリポジトリを作成します。
+### サーバからGitHubのリポジトリをcloneしてみる
+GitHub上で適当なリポジトリを作成し、Clone用のURIを取得します。この時必ず「Clone with SSH」となっていることを確認。  
+![GitHub Clone1](image/git/config_5.png)
 
 
+サーバに戻り`git clone`をします。以下のclone以降の文字列は先ほどコピーした物をそのまま貼り付けてください。
+
+```bash
+$ git clone git@github.com:katsube/neec2018A.git
+```
+
+このあと`git add`や`git commit`、`git push`をして実際にGitHubと連携が行われているか確認してみてください。
