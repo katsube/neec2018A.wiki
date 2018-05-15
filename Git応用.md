@@ -82,6 +82,41 @@ $ git clone git@github.com:katsube/neec2018A.git
 
 ## ブランチ
 
+### ブランチ関連のコマンド
+
+#### ブランチを作成する
+```bash
+$ git branch (ブランチ名)
+```
+* `git push`した段階でremote(GitHub)にブランチが作成されます。
+
+#### ブランチの一覧を表示
+`-a`オプションを付けて実行します。
+```bash
+$ git branch -a
+  * master
+    remotes/origin/HEAD -> origin/master
+    remotes/origin/master
+```
+* 先頭に `*` がついている行が現在自分がいるブランチ
+* `master`は最初から存在しているブランチ。
+* `remotes`はこの授業で言うならGitHub上のリポジトリにあるブランチを指しています。
+
+#### ブランチを移動する
+```bash
+$ git checkout (ブランチ名)
+```
+* ブランチを移動したら`git branch -a`できちんと移動できたか確認しましょう
+* 編集中のファイルが存在する場合は移動することができません
+
+#### ブランチをマージする
+マージしたいブランチに移動したあと、`merge`コマンドを実行します。
+```bash
+$ git merge (ブランチ名)
+```
+正常にマージされたら`git push`で`remote(GitHub)`へ反映しましょう。
+
+
 ### ワークフロー
 
 #### gitflow
