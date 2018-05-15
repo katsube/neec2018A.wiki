@@ -1,6 +1,13 @@
 ## 目次
+1. [WindowsにGitをインストール](#windowsにgitをインストール)
 1. [GitHubからサーバにCloneする](#githubからサーバにcloneする)
-1. [ワークフロー](#ワークフロー)
+1. [ブランチ]
+    1. [ワークフロー](#ワークフロー)
+        * [gitflow](#gitflow)
+        * [GitHubFlow](#githubflow)
+
+## WindowsにGitをインストール
+※あとで書く
 
 
 ## GitHubからサーバにCloneする
@@ -72,10 +79,12 @@ $ git clone git@github.com:katsube/neec2018A.git
 
 このあと`git add`や`git commit`、`git push`をして実際にGitHubと連携が行われているか確認してみてください。
 
-## ワークフロー
+## ブランチ
 
-### git-flow
+### ワークフロー
+
+#### gitflow
 * [A successful Git branching model](http://nvie.com/posts/a-successful-git-branching-model/)
 
-### GitHub Flow
+#### GitHubFlow
 * [日本語訳](https://gist.github.com/Gab-km/3705015)
