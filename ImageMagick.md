@@ -178,3 +178,6 @@ $image->drawImage($draw);
 header("Content-Type: image/jpeg");
 echo $image;
 ```
+
+### ファイルに保存したい
+[writeImage](http://php.net/manual/ja/imagick.writeimage.php)メソッドを使用します
