@@ -150,6 +150,26 @@ header("Content-Type: image/png");
 echo $image;
 ```
 
+### 四角形を描画
+```php
+<?php
+$image = new Imagick('food.png');
+
+$x = 50;
+$y = 50;
+$width  = 10;
+$height = 10;
+
+$draw = new ImagickDraw();
+$draw->setFillColor("#ffffff");            // 描画色
+$draw->setFillOpacity(1.0);                // 透明度
+$draw->rectangle($x, $y, $width, $height); // 四角形座標
+$image->drawImage($draw);
+
+header("Content-Type: image/png");
+echo $image;
+```
+
 ### 合成
 ```php
 <?php
