@@ -40,3 +40,47 @@ food2.png PNG 100x66 100x66+0+0 8-bit DirectClass 13.9KB 0.000u 0:00.000
 | x100    | 横は自動, 縦は100pix|
 | 200x100 | 横は200pix, 縦は100pix|
 
+#### 新規に画像を作成する
+以下のコマンドで横幅300pix、高さ200pix、背景色が青色の画像を作成できます。色名にはRGB値を指定することも可能。
+```bash
+$ convert -size 300x200 xc:blue blue.png
+```
+
+#### 画像に図形を描写する
+直線を引きます。`-stroke`オプションで色を、`-strokewidth`で先の太さを指定できます。
+```bash
+# ベースとなる真っ白な画像を作成
+$ convert -size 300x200 xc:white base.png
+
+# 直線を描画
+$ convert -draw 'line 0,0 50,50' base.png out.png
+```
+`-draw`の部分を
+* `rectangle`で四角形
+* `circle`で円（中心座標と円周上の座標を指定）
+
+#### 画像の背景色を透過させる
+```bash
+# ベースとなる真っ白な画像を作成
+$ convert -size 300x300 xc:white base.png
+
+# 円を描画
+$ convert -draw 'circle 80,80 100,100' base.png out.png
+
+# 透過させる
+$ convert -transparent white out.png out2.png 
+```
+
+
+#### 画像に文字を挿入する
+以下のコマンドで、`hello.png`に「こんにちは」という文字列を書き込むことができます。
+```bash
+$ convert -font (フォントの場所) -size 300x200 -pointsize 30 label:'こんにちは' hello.png
+```
+
+今回の環境ではフォントは`/usr/share/fonts/`配下に保存されています。
+
+* 日本語フォント
+    * ゴシック /usr/share/fonts/ipa-gothic/ipag.ttf
+    * 明朝体 /usr/share/fonts/ipa-mincho/ipam.ttf
+
