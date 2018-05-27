@@ -7,6 +7,7 @@
         1. [新規に画像を作成する](#新規に画像を作成する)
         1. [画像の背景色を透過させる](#画像の背景色を透過させる)
         1. [画像に文字を挿入する](#画像に文字を挿入する)
+    1. [composite](#composite)
 
 ## 主要なコマンド
 ### identify
@@ -88,4 +89,13 @@ $ convert -font (フォントの場所) -size 300x200 -pointsize 30 label:'こ�
 * 日本語フォント
     * ゴシック /usr/share/fonts/ipa-gothic/ipag.ttf
     * 明朝体 /usr/share/fonts/ipa-mincho/ipam.ttf
+
+
+### composite
+2つ以上の画像を重ね合わせ、1つの画像に合成することができます。
+```bash
+$ composite -compose over (ファイル1) (ファイル2) ... (ファイルn) (出力先ファイル)
+```
+* `-watermark`オプションにパーセンテージを指定すると、透明度を指定できます
+
 
