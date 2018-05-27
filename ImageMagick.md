@@ -8,6 +8,7 @@
         1. [画像の背景色を透過させる](#画像の背景色を透過させる)
         1. [画像に文字を挿入する](#画像に文字を挿入する)
     1. [composite](#composite)
+1. [PHPから利用する](#phpから利用する)
 
 ## 主要なコマンド
 ### identify
@@ -99,3 +100,52 @@ $ composite -compose over (ファイル1) (ファイル2) ... (ファイルn) (�
 * `-watermark`オプションにパーセンテージを指定すると、透明度を指定できます
 
 
+## PHPから利用する
+php.netの[ドキュメント](http://php.net/manual/ja/book.imagick.php)を参照。
+
+### 画像を表示
+```php
+<?php
+$image = new Imagick('food.png');
+header("Content-Type: image/png");
+echo $image;
+```
+
+### リサイズ
+```php
+<?php
+$image = new Imagick('food.png');
+$image->thumbnailImage(100, 0);   //0にすると未指定と同じ
+ 
+header("Content-Type: image/png");
+echo $image;
+```
+
+### 合成
+```php
+<?php
+$image1 = new Imagick('food1.png');
+$image2 = new Imagick('food2.png');
+
+// 合成
+$image1->compositeImage( $image2, imagick::COMPOSITE_DEFAULT, 0, 0 );
+ 
+header("Content-Type: image/png");
+echo $image1;
+```
+
+### 文字を描写
+```bash
+<?php
+$image = new Imagick('food.png');
+ 
+$draw = new ImagickDraw();
+$draw->setFont('/usr/share/fonts/ipa-gothic/ipag.ttf');  //フォントファイル
+$draw->setFontSize('24');                    // フォントサイズ
+$draw->setFillColor('#ff0000');              // 文字色
+$draw->annotation(10, 100, "Hello IMagick");
+$image->drawImage($draw);
+ 
+header("Content-Type: image/jpeg");
+echo $image;
+```
