@@ -137,6 +137,7 @@ php.netの[ドキュメント](http://php.net/manual/ja/book.imagick.php)を参�
 <?php
 $image = new Imagick('food.png');
 header("Content-Type: image/png");
+ob_clean();
 echo $image;
 ```
 
@@ -147,6 +148,7 @@ $image = new Imagick('food.png');
 $image->thumbnailImage(100, 0);   //0にすると未指定と同じ
  
 header("Content-Type: image/png");
+ob_clean();
 echo $image;
 ```
 
@@ -167,6 +169,7 @@ $draw->rectangle($x, $y, $width, $height); // 四角形座標
 $image->drawImage($draw);
 
 header("Content-Type: image/png");
+ob_clean();
 echo $image;
 ```
 
@@ -180,6 +183,7 @@ $image2 = new Imagick('food2.png');
 $image1->compositeImage( $image2, imagick::COMPOSITE_DEFAULT, 0, 0 );
  
 header("Content-Type: image/png");
+ob_clean();
 echo $image1;
 ```
 
@@ -195,7 +199,8 @@ $draw->setFillColor('#ff0000');              // 文字色
 $draw->annotation(10, 100, "Hello IMagick");
 $image->drawImage($draw);
  
-header("Content-Type: image/jpeg");
+header("Content-Type: image/png");
+ob_clean();
 echo $image;
 ```
 
