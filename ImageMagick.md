@@ -188,7 +188,7 @@ echo $image1;
 ```
 
 ### 文字を描写
-```bash
+```php
 <?php
 $image = new Imagick('food.png');
  
