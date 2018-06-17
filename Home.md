@@ -59,7 +59,7 @@
 | 04 | 05-28 |  |  | [HTML5] canvas | REST API1 |
 | 05 | 06-04 |  |  | [HTML5] WebStorage | REST API2 |
 | 06 | 06-11 |  |  | [HTML5] WebSocket1 | Scrum |
-| 07 | 06-18 |  |  | [HTML5] WebSocket2 | チーム開発1 |
+| 07 | 06-18 |  | [DL](attach/20180618PM.zip) | [HTML5] WebSocket2 | チーム開発1 |
 | 08 | 06-25 |  |  | [HTML5] WebVR | チーム開発2 |
 | 09 | 07-02 |  |  | セキュリティ | チーム開発3 |
 | 10 | 07-09 |  |  | チーム開発4 | チーム開発5 |
