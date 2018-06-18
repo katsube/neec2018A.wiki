@@ -31,6 +31,7 @@
 1. [[Git応用]]
 1. [[ImageMagick]]
 1. [[SCRUM]]
+1. [[ElectronとCordovaのセットアップ]]
 
 ## ドキュメント
 | 技術         | ドキュメント                                |
