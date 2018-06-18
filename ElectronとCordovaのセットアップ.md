@@ -38,7 +38,7 @@ PS C:\Users\katsube> npm --version
 ```
 
 ### Visual C++ Build Tools
-1. [公式サイト](http://landinghub.visualstudio.com/visual-cpp-build-tools)から「Download Visual C++ Build Tools 2015」をクリックしダウンロードする。
+1. [公式サイト](https://www.microsoft.com/ja-JP/download/details.aspx?id=48159)から「ダウンロード」をクリックしダウンロードする。
 1. ダウンロードしたexeファイルをダブルクリックし、画面の指示に従う（基本的にデフォルトのままで良い）
 
 ### Python
