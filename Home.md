@@ -78,5 +78,6 @@
 | 05-07 | [AM](/katsube/neec2018A/wiki/docs/check/20180507am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180507pm.pdf)  |
 | 05-21 | [AM](/katsube/neec2018A/wiki/docs/check/20180521am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180521pm.pdf)  |
 | 06-04 | [AM](/katsube/neec2018A/wiki/docs/check/20180604am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180604pm.pdf)  |
+| 06-18 | [AM](/katsube/neec2018A/wiki/docs/check/20180618am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180618pm.pdf)  |
 | 07-02 | AM PM  |
 
