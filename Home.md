@@ -7,6 +7,7 @@
 1. [ドキュメント](#ドキュメント)
 1. [素材](#素材)
 1. [スライド・配布物](#スライド配布物)
+1. [理解度チェッック](#理解度チェッック)
 
 ## 授業概要
 1. シラバス
@@ -67,4 +68,12 @@
 | 10 | 07-09 |  |  | チーム開発4 | チーム開発5 |
 | 11 | 07-16 |  |  | チーム開発6 | チーム開発7 |
 | 12 | 07-23 |  |  | 発表準備 | 発表会 |
+
+
+## 理解度チェッック
+|  日付  |  資料   |
+|:-----:| ------- |
+| 05-07 | [AM](/katsube/neec2018A/wiki/docs/check/20180507am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180507pm.pdf)  |
+| 05-21 | [AM](/katsube/neec2018A/wiki/docs/check/20180521am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180521pm.pdf)  |
+| 06-04 | [AM](/katsube/neec2018A/wiki/docs/check/20180604am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180604pm.pdf)  |
 
