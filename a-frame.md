@@ -72,6 +72,7 @@ listening on *:3000
 マウスをドラッグして視点移動、  
 キーボードの矢印キーの左右でX軸の移動、上下でZ軸の移動ができます(WASDでも同様)。
 
+ここではローカルにサーバを立ち上げて確認しましたが、一般に公開されているサーバに必要なファイルをアップロードすれば世界中から閲覧することが可能になります。
 
 ### スマホアプリで動作確認
 Cordovaをインストールし、Androidアプリ化してみます。
@@ -102,23 +103,6 @@ $ cordova run android
 <img src="/katsube/neec2017A/wiki/image/aframe_android1.png">
 
 
-#### cordova run時にエラーが出たら
-もしも以下のようなエラーが出た場合、config.xmlを編集すると解決する場合があります。
-```bash
-Error: adb: Command failed with exit code 1 Error output:
-Failed to install /Users/katsube/Desktop/aframe/platforms/android/build/outputs/apk/android-debug.apk:
-Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package io.cordova.hellocordova signatures do not match
-the previously installed version; ignoring!]
-```
-
-`config.xml`をテキストエディタなどで開き、冒頭2行目にある`<widget id="io.cordova.hellocordova"`の部分を他のアプリと重複しないと思われる文字列に変更してみてください。ここでは`net.katsubemakito.aframeexample`にしています。
-```xml
-<?xml version='1.0' encoding='utf-8'?>
-<widget id="net.katsubemakito.aframeexample" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
-    <name>HelloCordova</name>
-```
-
-
 ## 基礎知識
 以下は公式ドキュメントの「[Building a Basic Scene](https://aframe.io/docs/0.8.0/guides/building-a-basic-scene.html)」の内容を参考にしています。
 
@@ -131,14 +115,14 @@ rotation属性を使用します。
 ### テクスチャ
 src属性を使用します。
 ```html
-<a-cylinder src="https://i.imgur.com/mYmmbrp.jpg" position="1 0.75 -3" radius="0.5" height="1.5"></a-cylinder>
+<a-cylinder src="/img/texture_box.jpg" position="1 0.75 -3" radius="0.5" height="1.5"></a-cylinder>
 ```
 
 ただし、通常はAssetManagementSystemを利用するとパフォーマンスが向上します。AssetManagementSystemはレンダリング前にすべてのアセットを取得するとともに、ブラウザのキャッシュ機能が有効に作用します。
 ```html
 <a-scene>
   <a-assets>
-    <img id="boxTexture" src="https://i.imgur.com/mYmmbrp.jpg">
+    <img id="boxTexture" src="/img/texture_box.jpg">
   </a-assets>
 
   <a-box src="#boxTexture" position="0 2 -5" rotation="0 45 45" scale="2 2 2"></a-box>
@@ -150,9 +134,8 @@ a-skyタグにsrc属性で背景を設定することが可能です。ここで
 ```html
 <a-scene>
   <a-assets>
-    <img id="boxTexture" src="https://i.imgur.com/mYmmbrp.jpg">
-    <img id="skyTexture"
-      src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/sechelt.jpg">
+    <img id="boxTexture" src="/img/texture_box.jpg">
+    <img id="skyTexture" src="/img/bg360_sechelt.jpg">
   </a-assets>
 
   <a-box src="#boxTexture" position="0 2 -5" rotation="0 45 45" scale="2 2 2"></a-box>
@@ -165,7 +148,7 @@ a-skyタグにsrc属性で背景を設定することが可能です。ここで
 ```html
 <a-scene>
   <a-assets>
-    <img id="groundTexture" src="https://cdn.aframe.io/a-painter/images/floor.jpg">
+    <img id="groundTexture" src="/img/texture_box.jpg">
   </a-assets>
   <a-plane src="#groundTexture" rotation="-90 0 0" width="30" height="30"></a-plane>
 </a-scene>
@@ -207,7 +190,7 @@ a-animationタグによりアニメーションを行うことができます。
 * 2000ミリ秒で (dur="2000")
 * 永遠に (repeat="indefinite")
 
-詳細は[ドキュメント](https://aframe.io/docs/0.5.0/core/animations.html)を参照。
+詳細は[ドキュメント](https://aframe.io/docs/0.8.0/core/animations.html)を参照。
 
 
 ### カーソル
@@ -238,16 +221,16 @@ VRでは視点を一定時間エンティティに合わせると選択するUI/
 </a-scene>
 
 <script>
-  var boxEl = document.querySelector('a-box');
+  let boxEl = document.querySelector('a-box');
 
   // カーソルがぶつかったら拡大
-  boxEl.addEventListener('mouseenter', function () {
+  boxEl.addEventListener('mouseenter', () => {
     boxEl.setAttribute('scale', {x: 5, y: 5, z: 5});
     console.log("mouseenter");
   });
 
   // カーソルが離れたら元にもどす
-  boxEl.addEventListener('mouseleave', function () {
+  boxEl.addEventListener('mouseleave', () => {
     boxEl.setAttribute('scale', {x: 2, y: 2, z: 2});
     console.log("mouseleave");
   });
@@ -275,16 +258,12 @@ VRでは視点を一定時間エンティティに合わせると選択するUI/
 ```
 
 ### サウンド
-BGMなど音声ファイルの再生も可能です。
+BGMなど音声ファイルの再生も可能です。詳細は[ドキュメント](https://aframe.io/docs/0.8.0/primitives/a-sound.html)を
 ```html
 <a-scene>
-  <a-assets>
-    <audio src="background.mp3" autoplay preload></audio>
-  </a-assets>
+  <a-sound src="/sound/background.mp3" autoplay="true"></a-sound>
 </a-scene>
 ```
-
-※ToDo: a-soundが動作しない。
 
 ### テキスト
 テキストも貼り付けることができます。
@@ -294,7 +273,6 @@ BGMなど音声ファイルの再生も可能です。
 ```
 
 ## 応用
-
 
 ### 動画再生
 3D空間に浮かぶ平面の板の上で動画を再生する。
