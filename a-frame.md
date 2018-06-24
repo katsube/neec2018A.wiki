@@ -32,21 +32,11 @@
   * ドキュメント　https://aframe.io/docs/0.5.0/introduction/
 
 ## インストール
-公式サイトから[JavaScriptのファイル](https://aframe.io/releases/0.5.0/aframe.min.js)をダウンロードすればOK。  
-https://aframe.io/docs/0.5.0/introduction/installation.html#include-the-js-build
-  * 「Include the JS Build」の段落にある「Production version」をクリック
+公式サイトから[JavaScriptのファイル](https://aframe.io/releases/0.8.0/aframe.min.js)をダウンロードすればOK。  
 
 ## クイックスタート
 ### PCブラウザで動作確認
-以下のようにファイルを設置し、ブラウザでindex.htmlを開いてみてください。
-<pre>
-sampleaframe/
-├── index.html
-└── js/
-     └── aframe.min.js
-</pre>
-
-index.html
+教材を`git clone`等で取得し、`htdocs`直下に以下のようなHTMLを`index.html`と名付け保存します。
 ```html
 <!DOCTYPE html>
 <html>
@@ -65,15 +55,26 @@ index.html
 </html>
 ```
 
-通常、GoogleChromeなどのPCのWebブラウザでそのまま表示しただけだとVRモードにならず、WebGLで3Dモデルが描画されます。
+Node.js製のローカルサーバを起動します。
+```bash
+$ cd aframe
+# 初回のみ実行
+$ npm install
 
+# Webサーバを起動
+$ node webserer.js
+listening on *:3000
+```
+
+ブラウザで`http://localhost:3000`を開いてみてください。
+
+通常、GoogleChromeなどのPCのWebブラウザでそのまま表示しただけだとVRモードにならず、WebGLで3Dモデルが描画されます。
 マウスをドラッグして視点移動、  
 キーボードの矢印キーの左右でX軸の移動、上下でZ軸の移動ができます(WASDでも同様)。
 
 
 ### スマホアプリで動作確認
-[[Cordovaの使い方]]を参考にし、Androidアプリ化し実行してみます。
-
+Cordovaをインストールし、Androidアプリ化してみます。
 ```bash
 $ cordova create aframe
 $ cd aframe
@@ -119,7 +120,7 @@ the previously installed version; ignoring!]
 
 
 ## 基礎知識
-以下は公式ドキュメントの「[Building a Basic Scene](https://aframe.io/docs/0.5.0/guides/building-a-basic-scene.html)」の内容を参考にしています。
+以下は公式ドキュメントの「[Building a Basic Scene](https://aframe.io/docs/0.8.0/guides/building-a-basic-scene.html)」の内容を参考にしています。
 
 ### 回転させる
 rotation属性を使用します。
