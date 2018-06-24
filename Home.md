@@ -73,11 +73,11 @@
 ## 理解度チェック
 これまで実施した問題です。欠席したため提出をしたい、または再提出を希望する場合はPDFファイルを各自で印刷し、学籍番号と氏名を記入し7月16日の授業終了までに提出してください。
 
-|  日付  |  問題   |
-|:-----:| ------- |
-| 05-07 | [AM](/katsube/neec2018A/wiki/docs/check/20180507am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180507pm.pdf)  |
-| 05-21 | [AM](/katsube/neec2018A/wiki/docs/check/20180521am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180521pm.pdf)  |
-| 06-04 | [AM](/katsube/neec2018A/wiki/docs/check/20180604am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180604pm.pdf)  |
-| 06-18 | [AM](/katsube/neec2018A/wiki/docs/check/20180618am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180618pm.pdf)  |
+|  日付  |  ファイル   |  概要  |
+|:-----:| ------- | -------|
+| 05-07 | [AM](/katsube/neec2018A/wiki/docs/check/20180507am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180507pm.pdf)  | 昨年度の復習  |
+| 05-21 | [AM](/katsube/neec2018A/wiki/docs/check/20180521am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180521pm.pdf)  | ECMAScript/Git/開発用語 |
+| 06-04 | [AM](/katsube/neec2018A/wiki/docs/check/20180604am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180604pm.pdf)  | HTML5/Canvas |
+| 06-18 | [AM](/katsube/neec2018A/wiki/docs/check/20180618am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180618pm.pdf)  | Node.js/SCRUM |
 | 07-02 | AM PM  |
 
