@@ -16,8 +16,6 @@
     1. [サウンド](#サウンド)
     1. [テキスト](#テキスト)
 1. [応用](#応用)
-    1. [動画再生](#動画再生)
-    1. [3Dモデル](#3dモデル)
     1. [物理エンジン](#物理エンジン)
     1. [ビジュアルエディター](#ビジュアルエディター)
 1. [VRをやめる](vrをやめる)
@@ -273,35 +271,8 @@ BGMなど音声ファイルの再生も可能です。詳細は[ドキュメン�
 ```
 
 ## 応用
-
-### 動画再生
-3D空間に浮かぶ平面の板の上で動画を再生する。
-```html
-<a-scene>
-  <a-assets>
-    <video id="penguin-sledding" autoplay loop="true" src="penguin-sledding.mp4"></video>
-  </a-assets>
-
-  <a-video src="#penguin-sledding" width="16" height="9" position="0 0 -20"></a-video>
-</a-scene>
-```
-
-360度動画(全天球動画)の場合は`a-videosphere`を用いると、背景全体に動画を再生することができる。
-```html
-<a-scene>
-  <a-assets>
-    <video id="antarctica" autoplay loop="true" src="antarctica.mp4">
-  </a-assets>
-
-  <a-videosphere src="#antarctica"></a-videosphere>
-</a-scene>
-```
-
-
 ### 3Dモデル
 BlenderやMayaなど外部のモデリングツールで制作した3Dモデルを読み込むことも可能。  
-※[サンプルのCOLLADAファイル](https://github.com/aframevr/aframe/tree/master/examples/showcase/shopping/man)がA-FRAMEのリポジトリに。
-
 ```html
 <a-scene>
   <a-assets>
@@ -329,8 +300,8 @@ A-FRAMEには最初から物理エンジンは搭載されていないので、�
 <!DOCTYPE html>
 <html>
   <head>
-    <script src="js/aframe.min.js"></script>
-    <script src="js/aframe-physics-system.min.js"></script>
+    <script src="/js/aframe.min.js"></script>
+    <script src="/js/aframe-physics-system.min.js"></script>
   </head>
   <body>
     <a-scene physics="debug: false;">
@@ -390,105 +361,3 @@ VRは視線とカメラを連動させるものだが、`a-camera`の`look-contr
   </a-animation>
 </a-entity>
 ```
-
-
-## サンプル
-### 360度イメージギャラリー
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <script src="js/aframe.min.js"></script>
-</head>
-<body>
-
-<a-scene>
-  <a-assets>
-    <audio id="seclick" src="https://cdn.aframe.io/360-image-gallery-boilerplate/audio/click.ogg" preload></audio>
-    <img id="citybg" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/city.jpg">
-    <img id="cubesbg" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/cubes.jpg">
-    <img id="secheltbg" src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/sechelt.jpg">
-  </a-assets>
-
-  <a-box      id="box"      class="btn-selector" position="-1 0.5 -3" rotation="0 45 0" color="#4CC3D9"></a-box>
-  <a-sphere   id="sphere"   class="btn-selector" position="0 1.25 -5" radius="1.25" color="#EF2D5E"></a-sphere>
-  <a-cylinder id="cylinder" class="btn-selector" position="1 0.75 -3" radius="0.5" height="1.5" color="#FFC65D"></a-cylinder>
-
-  <a-sky id="sky" src="#citybg"></a-sky>
-
-  <a-camera>
-    <a-cursor id="cursor" fuse="true" fuseTimeout="1500"></a-cursor>
-  </a-camera>
-</a-scene>
-
-<script>
-  var currentbg = "sphere";
-
-  var btnEl     = document.querySelectorAll('.btn-selector');
-  var skyEl     = document.querySelector('#sky');
-  var cursorEl  = document.querySelector('#cursor');
-  var seclickEl = document.querySelector('#seclick');
-
-  /**
-   * カーソルの色とサイズを変更する
-   */
-  var changeRing = function(color, opt_size){
-    var size = opt_size || "normal";
-    var geometrys = {
-            "normal": "primitive: ring; radiusInner: 0.02; radiusOuter: 0.03"
-          , "big": "primitive: ring; radiusInner: 0.03; radiusOuter: 0.04"
-    };
-
-    cursorEl.setAttribute("material", "color: "+ color);   //色変更
-    cursorEl.setAttribute("geometry", geometrys[size]);    //サイズ変更
-  };
-  
-  /**
-   * 背景画像を変更する
-   */
-  var changeBG = function(id){
-    skyEl.setAttribute('src', id);
-    seclickEl.play();
-  };
-
-  //-------------------------------------
-  // イベント定義
-  //-------------------------------------
-  with(btnEl){
-    //-------------------
-    // クリック (選択)
-    //-------------------
-    addEventListener('click', function (e) {
-      var id = e.target.id;
-
-      // 現在の背景と異なる場合のみ変更する
-      if( id !== currentbg ){
-          if(id === "box") changeBG("#cubesbg");
-          else if(id === "sphere")   changeBG("#citybg");
-          else if(id === "cylinder") changeBG("#secheltbg");
-
-          changeRing("green", "big");
-          currentbg = id;
-      }
-    });
-    //-------------------
-    // カーソルが乗った
-    //-------------------
-    addEventListener('mouseenter', function () {
-      changeRing("red", "big");
-    });
-    //-------------------
-    // カーソルが離れた
-    //-------------------
-    addEventListener('mouseleave', function () {
-      changeRing("black", "normal");
-    });
-  }
-</script>
-
-</body>
-</html>
-```
-
-
-※公式ドキュメントの「[Building a 360° Image Gallery](https://aframe.io/docs/0.5.0/guides/building-a-360-image-gallery.html)」とは異なる方法で再現しています。
