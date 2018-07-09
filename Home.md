@@ -80,5 +80,5 @@
 | 05-21 | [AM](/katsube/neec2018A/wiki/docs/check/20180521am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180521pm.pdf)  | ECMAScript/Git/開発用語 |
 | 06-04 | [AM](/katsube/neec2018A/wiki/docs/check/20180604am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180604pm.pdf)  | HTML5/Canvas |
 | 06-18 | [AM](/katsube/neec2018A/wiki/docs/check/20180618am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180618pm.pdf)  | Node.js/SCRUM |
-| 07-02 | AM PM  |
+| 07-02 | [AM](/katsube/neec2018A/wiki/docs/check/20180702am.pdf) [PM](/katsube/neec2018A/wiki/docs/check/20180702pm.pdf)  | セキュリティ/作文 |
 
